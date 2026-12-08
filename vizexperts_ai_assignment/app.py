@@ -22,8 +22,7 @@ OUTPUTS = ROOT / "outputs"
 JSON_PATH = DATA / "0000.json"
 DEFAULT_IMAGES = ["BG_00_TestImage.png", "BG_00_TestImage2.png", "BG_00.png", "BG_00_TestImage3.png"]
 
-# Calibrated normalized centers for the five front-face fasteners in the supplied fixed-view samples.
-# This is a fixed-view prototype, not a general-purpose detector for arbitrary camera angles.
+
 FASTENER_ZONES = [
     ("Top-left", 0.380, 0.347),
     ("Top-right", 0.675, 0.344),
@@ -41,7 +40,7 @@ def load_part_map(json_path: str):
 
 @st.cache_data(show_spinner=False)
 def load_mask(mask_path: str):
-    # The BMP is RGB with stencil values in the red channel.
+   
     rgb = np.array(Image.open(mask_path).convert("RGB"))
     return rgb[:, :, 0]
 
@@ -65,7 +64,7 @@ def detect_front_fasteners(bgr, roi_scale=0.055, min_circle_score=0.0):
         x1, y1 = max(0, cx-roi_radius), max(0, cy-roi_radius)
         x2, y2 = min(w, cx+roi_radius), min(h, cy+roi_radius)
         roi = gray[y1:y2, x1:x2]
-        # Hough works on each expected location separately, reducing background clutter.
+      
         circles = cv2.HoughCircles(
             cv2.GaussianBlur(roi, (7, 7), 1.5), cv2.HOUGH_GRADIENT,
             dp=1.2, minDist=max(20, int(min_dim * 0.008)),
@@ -78,7 +77,7 @@ def detect_front_fasteners(bgr, roi_scale=0.055, min_circle_score=0.0):
             for px, py, radius in np.round(circles[0]).astype(int):
                 distance = float(np.hypot(px-roi_cx, py-roi_cy))
                 if distance <= roi_radius * 0.55:
-                    # Closer circles receive a higher location-consistency score.
+                  
                     location_score = max(0.0, 1.0 - distance/(roi_radius*0.55))
                     size_score = min(1.0, radius/max(1.0, min_dim*0.018))
                     score = 0.8*location_score + 0.2*size_score
@@ -93,8 +92,7 @@ def detect_front_fasteners(bgr, roi_scale=0.055, min_circle_score=0.0):
             draw_radius = max(18, radius)
             evidence = "Circular fastener-like feature found near expected location"
         else:
-            # A blank expected zone is called absent only within this calibrated view.
-            # The report explicitly records the method and does not claim universal detection.
+           
             score = candidates[0][0] if candidates else 0.0
             status = "Absent (not detected)"
             color = (40, 50, 230)
@@ -189,7 +187,7 @@ with seg_tab:
         if labels.shape != cad_rgb.shape[:2]:
             st.error("CAD image and mask dimensions do not match.")
         else:
-            # Deterministic color per stencil value; only labels present in the JSON are shown.
+           
             color_mask = np.zeros_like(cad_rgb)
             rng = np.random.default_rng(17)
             for value in sorted(part_map):
