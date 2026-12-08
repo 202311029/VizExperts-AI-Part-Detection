@@ -1,0 +1,6 @@
+Visible location,Status,Detection score,Evidence,Method,Source image,Review note
+Top-left,Present,0.921,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline),image.webp,Overlay location marked on enhanced source image; score retained from supplied CSV.
+Top-right,Present,0.212,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline),image.webp,Overlay location marked on enhanced source image; score retained from supplied CSV.
+Center,Present,0.91,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline),image.webp,Overlay location marked on enhanced source image; score retained from supplied CSV.
+Bottom-left,Present,0.842,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline),image.webp,Overlay location marked on enhanced source image; score retained from supplied CSV.
+Bottom-right,Present,0.905,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline),image.webp,Overlay location marked on enhanced source image; score retained from supplied CSV.

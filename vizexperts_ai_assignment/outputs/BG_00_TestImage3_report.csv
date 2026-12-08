@@ -1,0 +1,6 @@
+Visible location,Status,Detection score,Evidence,Method
+Top-left,Present,0.919,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline)
+Top-right,Present,0.376,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline)
+Center,Present,0.78,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline)
+Bottom-left,Present,0.893,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline)
+Bottom-right,Present,0.797,Circular fastener-like feature found near expected location,Local Hough-circle evidence (fixed-view baseline)
