@@ -1,34 +1,63 @@
-# VizExperts AI Developer Assignment — Problem Statement 1
+# VizExperts AI Assignment — CAD vs Real Image Part Presence Checker
 
-## Goal
-Build a working baseline to compare a CAD reference with a real photograph and report whether visible front-face fastener locations are present.
+**Selected problem statement:** Problem Statement 1 (working prototype)
 
-## Dataset
-Place the supplied files in `data/`:
-- `FG_00.png` — CAD render
-- `Mask_00_00.bmp` — CAD segmentation mask
-- `0000.json` — mapping of mask pixel values to part names
-- `BG_00_TestImage.png`, `BG_00_TestImage2.png`, `BG_00.png`, `BG_00_TestImage3.png` — real photographs
+A Streamlit + OpenCV prototype that compares a supplied real photograph with the CAD reference assets. It visualizes the CAD segmentation mask using the supplied JSON part-name mapping and checks five calibrated front-face fastener locations in the provided fixed-view photographs.
 
-## Run locally (Windows)
-```bash
-py -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r requirements.txt
-streamlit run app.py
+## Features
+
+- Upload a real JPG/PNG image or select one of the supplied sample photographs.
+- Highlight detected fastener-like circular features in green and locations with no matching feature in red.
+- Display a per-location detection report and export an annotated PNG plus CSV report.
+- Visualize the CAD image with segmentation-mask labels highlighted.
+- Display and export the JSON pixel-value-to-part-name mapping (32 entries).
+
+## Project structure
+
+```text
+vizexperts_ai_assignment/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── data/
+│   ├── 0000.json
+│   ├── FG_00.png
+│   ├── Mask_00_00.bmp
+│   ├── BG_00.png
+│   ├── BG_00_TestImage.png
+│   ├── BG_00_TestImage2.png
+│   └── BG_00_TestImage3.png
+└── outputs/                 # created when outputs are saved
 ```
-Open the local URL printed by Streamlit (usually http://localhost:8501).
 
-## How it works
-1. Reads the supplied JSON and builds a mapping from `StencilValue` to part name.
-2. Reads the CAD segmentation mask and JSON mapping, and displays the CAD parts as a colored overlay.
-3. Loads a real photograph and converts it to grayscale.
-4. Uses OpenCV Hough-circle detection and local edge evidence around five expected front-face fastener locations.
-5. Draws green circles for detected locations and red circles for locations not detected.
-6. Shows a table and can save an annotated image and CSV report.
+## Run locally (Windows / Git Bash)
 
-## Important scope / limitation
-This is a fixed-view proof-of-concept, not a production-grade detector trained to recognize all 32 CAD labels. The CAD mask and JSON are used to inspect and display the available CAD part labels. The visual detector currently evaluates five visible front-face fastener positions in the supplied sample framing. A part hidden or occluded in a photograph must be reported as **Not assessable**, not confidently absent. For general viewpoints and all 32 parts, the next step is to annotate more real images and train/validate an object detector or segmentation model, with image registration and viewpoint handling.
+```bash
+python -m venv venv
+source venv/Scripts/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## Output
-Use the **Save output files** button to create an annotated PNG and CSV report in `outputs/`.
+For Windows PowerShell activation, use `venv\\Scripts\\Activate.ps1` instead of the Git Bash `source` command.
+
+## Run on Google Colab
+
+This project is designed for a local Streamlit run. For Colab, install requirements and expose Streamlit using a tunnel service; local execution is simpler for this submission.
+
+## Detection approach and limitations
+
+The supplied sample images use a similar front-facing camera view. The prototype therefore uses five calibrated normalized image regions and local Hough-circle evidence to detect the visible front-face fastener heads. The CAD segmentation tab uses the supplied BMP mask and JSON mapping to highlight CAD-side regions.
+
+This is a **fixed-view baseline**, not a trained object-detection model and not a general-purpose 32-class real-image segmenter. A red result means no matching circular feature was detected in that expected region; camera movement, scale changes, lighting, blur, or occlusion can cause false results. Internal and hidden components are not assessable from one 2D photograph. For production use, add CAD-to-photo registration, labelled real-image training data, a trained detector/segmenter, and calibrated geometric inspection.
+
+## Output files
+
+Click **Save output files** in the Run detection tab. The app creates:
+
+- `outputs/<image-name>_annotated.png`
+- `outputs/<image-name>_report.csv`
+
+The CAD part map can also be downloaded as `cad_part_map.csv` from the CAD part map tab.
